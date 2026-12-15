@@ -35,7 +35,7 @@
       margin-bottom: 18px;
     }
     .form-group { margin-bottom: 18px; }
-    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
     label { font-size: 0.875rem; font-weight: 700; color: #334155; }
     .hint { font-size: 0.75rem; color: #94a3b8; }
     .val-badge { font-size: 0.9rem; font-weight: 700; color: #2563eb; }
@@ -55,15 +55,82 @@
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
-    .style-desc {
-      margin-top: 8px;
-      padding: 12px;
+
+    /* 複数選択タグと追加ボタンUI */
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .style-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+    }
+    .style-tag button {
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .style-tag button:hover {
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .style-selector-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .add-more-btn {
+      align-self: flex-start;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .add-more-btn:hover {
+      background: #e2e8f0;
+      border-color: #64748b;
+      color: #0f172a;
+    }
+    .style-desc-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .style-desc-item {
+      padding: 10px 12px;
       background-color: #eff6ff;
       color: #1e3a8a;
       border-radius: 8px;
-      font-size: 0.8rem;
-      line-height: 1.55;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      border-left: 3px solid #2563eb;
     }
+
     input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
     .divider { border-top: 1px solid #f1f5f9; padding-top: 16px; margin-top: 16px; }
     .toggle-group {
@@ -117,6 +184,27 @@
     }
     .status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .status-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .selected-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .selected-summary-chip {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
     .chart-wrap { width: 100%; overflow-x: auto; }
     canvas { width: 100%; height: 240px; display: block; }
     .legend { display: flex; justify-content: center; gap: 18px; font-size: 0.75rem; color: #475569; margin-top: 8px; }
@@ -152,7 +240,7 @@
   <div class="container">
     <header>
       <h1>株式投資 目標設定ロードマップツール</h1>
-      <p>目標金額・期間・利回り（年利／月利）から、資産推移と達成までのステップをシミュレーションします。</p>
+      <p>投資スタイル・目標金額・期間・利回り（年利／月利）から、資産推移と達成までのステップをシミュレーションします。</p>
     </header>
 
     <div class="grid">
@@ -161,15 +249,35 @@
 
         <div class="form-group">
           <div class="label-row">
-            <label for="styleSelect">投資スタイル（特徴・リスク目安）</label>
+            <label for="styleSelect">投資スタイル（複数選択可）</label>
+            <span class="hint" id="selectedCountHint">未選択</span>
           </div>
-          <select id="styleSelect">
-            <option value="index">インデックス積立</option>
-            <option value="dividend">高配当株投資</option>
-            <option value="growth">成長株投資</option>
-            <option value="target_buying">ターゲットバイイング（オプション活用）</option>
-          </select>
-          <div id="styleDesc" class="style-desc"></div>
+
+          <!-- 選択済みの投資スタイル一覧（タグ） -->
+          <div id="selectedTags" class="selected-tags"></div>
+
+          <!-- 選択プルダウン＆追加ボタン -->
+          <div class="style-selector-wrap">
+            <select id="styleSelect">
+              <option value="">＋ 投資スタイルを選択してください...</option>
+              <option value="jp_stock">日本株</option>
+              <option value="us_stock">米国株</option>
+              <option value="jp_option">日本株オプション</option>
+              <option value="us_option">米国株オプション</option>
+              <option value="nk225_futures">日経225先物</option>
+              <option value="nk225_option">日経225オプション</option>
+              <option value="index_fund">インデックス投資信託</option>
+              <option value="active_fund">アクティブ投資信託</option>
+              <option value="etf">ETF</option>
+              <option value="reit">REIT</option>
+              <option value="fx">FX</option>
+              <option value="gold">GOLD</option>
+            </select>
+            <button type="button" id="addMoreBtn" class="add-more-btn" style="display:none;">＋ さらに他のスタイルを追加する</button>
+          </div>
+
+          <!-- 選択された投資スタイルの特徴・リスク目安 -->
+          <div id="styleDescList" class="style-desc-list"></div>
         </div>
 
         <div class="form-group">
@@ -226,6 +334,10 @@
       <div class="right-col">
         <div class="card">
           <h2>2. シミュレーション結果</h2>
+
+          <!-- 選択中の投資スタイル表示バー -->
+          <div id="selectedSummaryBar" class="selected-summary-bar" style="display:none;"></div>
+
           <div class="summary-grid">
             <div class="stat-box">
               <div class="stat-label">最終予想資産額</div>
@@ -266,16 +378,68 @@
 
   <script>
     const styleData = {
-      index: "【インデックス積立】市場平均に連動する投資信託やETFを長期で積み立てる王道手法。値動きのブレを抑えつつ、複利効果で着実に資産を育てます。（一般的な目安：年利 4%〜7%）",
-      dividend: "【高配当株投資】配当利回りの高い優良企業の株式を保有し、定期的なキャッシュフロー（配当金）を得ながら再投資で雪だるま式に資産を増やします。（一般的な目安：年利 3%〜6%）",
-      growth: "【成長株投資】今後の高い業績成長が期待される企業の株式に投資し、株価の値上がり益（キャピタルゲイン）を中心に大きな資産拡大を狙います。（一般的な目安：年利 8%〜15%／変動リスク大）",
-      target_buying: "【ターゲットバイイング（オプション活用）】希望する購入価格でプットオプションを売却し、プレミアム（オプション料）を受け取りながら割安での現物取得や利回り向上を狙う戦略です。（月利ベースでの目標設計に活用されます）"
+      jp_stock: {
+        name: "日本株",
+        desc: "【日本株】国内上場企業の株式投資。為替リスクがなく、配当金や株主優待、値上がり益（キャピタルゲイン）を組み合わせた運用が可能です。"
+      },
+      us_stock: {
+        name: "米国株",
+        desc: "【米国株】世界最大規模の米国市場への株式投資。高い成長性や連続増配銘柄が豊富で、長期の資産形成に広く活用されます（為替変動の影響を受けます）。"
+      },
+      jp_option: {
+        name: "日本株オプション",
+        desc: "【日本株オプション】国内個別株・ETFを対象としたオプション取引（かぶオプ等）。ターゲットバイイングやカバードコールでプレミアム収入を狙います。"
+      },
+      us_option: {
+        name: "米国株オプション",
+        desc: "【米国株オプション】流動性の高い米国個別株・ETFのオプション取引。プット売りによる割安取得やプレミアム獲得など柔軟な戦略が組めます。"
+      },
+      nk225_futures: {
+        name: "日経225先物",
+        desc: "【日経225先物】日経平均株価を対象とした先物取引。レバレッジを活用して上昇・下落の双方で収益機会を狙えます（証拠金管理が重要です）。"
+      },
+      nk225_option: {
+        name: "日経225オプション",
+        desc: "【日経225オプション】日経平均株価を対象としたオプション取引。相場観に応じた買い戦略や、時間経過を味方につける売り戦略・ヘッジに活用されます。"
+      },
+      index_fund: {
+        name: "インデックス投資信託",
+        desc: "【インデックス投資信託】日経平均やS&P500などの指数に連動する投資信託。低コストで分散投資ができ、長期の積立運用に適しています。"
+      },
+      active_fund: {
+        name: "アクティブ投資信託",
+        desc: "【アクティブ投資信託】ファンドマネージャーが銘柄選定を行い、市場平均を上回るリターンを目指す投資信託です。"
+      },
+      etf: {
+        name: "ETF",
+        desc: "【ETF（上場投資信託）】株式市場でリアルタイムに売買できる投資信託。指数連動型から高配当型、セクター別まで幅広い選択肢があります。"
+      },
+      reit: {
+        name: "REIT",
+        desc: "【REIT（不動産投資信託）】オフィスビルや商業施設・物流施設などの不動産に分散投資し、賃料収入を中心とした比較的高い分配金を狙う商品です。"
+      },
+      fx: {
+        name: "FX",
+        desc: "【FX（外国為替証拠金取引）】通貨間の為替差益やスワップポイントを狙う取引。レバレッジや資金管理を徹底した運用が求められます。"
+      },
+      gold: {
+        name: "GOLD",
+        desc: "【GOLD（金）】インフレや地政学リスク・通貨価値下落への備え（守りの資産）として有効で、株式との分散効果が高い実物資産です。"
+      }
     };
 
+    const allStyleKeys = Object.keys(styleData);
+    let selectedStyles = [];
+    let isAddingMode = true;
     let rateMode = "annual";
 
     const styleSelect = document.getElementById("styleSelect");
-    const styleDesc = document.getElementById("styleDesc");
+    const selectedTags = document.getElementById("selectedTags");
+    const addMoreBtn = document.getElementById("addMoreBtn");
+    const styleDescList = document.getElementById("styleDescList");
+    const selectedCountHint = document.getElementById("selectedCountHint");
+    const selectedSummaryBar = document.getElementById("selectedSummaryBar");
+
     const targetAmount = document.getElementById("targetAmount");
     const initialAmount = document.getElementById("initialAmount");
     const monthlyContribution = document.getElementById("monthlyContribution");
@@ -287,12 +451,104 @@
     const rateInput = document.getElementById("rateInput");
     const rateNote = document.getElementById("rateNote");
 
-    function formatYen(val) {
-      return Math.round(val).toLocaleString("ja-JP") + " 万円";
+    function renderStyleUI() {
+      // 選択数ヒント更新
+      selectedCountHint.textContent = selectedStyles.length > 0
+        ? selectedStyles.length + "個選択中"
+        : "未選択";
+
+      // 選択済みタグの描画
+      selectedTags.innerHTML = "";
+      selectedStyles.forEach(key => {
+        const tag = document.createElement("span");
+        tag.className = "style-tag";
+        tag.innerHTML =
+          '<span>' + styleData[key].name + '</span>' +
+          '<button type="button" title="削除" aria-label="' + styleData[key].name + 'を削除">×</button>';
+        tag.querySelector("button").addEventListener("click", () => removeStyle(key));
+        selectedTags.appendChild(tag);
+      });
+
+      // プルダウンの選択肢を再構築（選択済みの項目は非表示／無効化）
+      const remainingKeys = allStyleKeys.filter(k => !selectedStyles.includes(k));
+      styleSelect.innerHTML = "";
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = selectedStyles.length === 0
+        ? "▼ 投資スタイルを選択してください..."
+        : "▼ 追加する投資スタイルを選択...";
+      styleSelect.appendChild(placeholder);
+
+      remainingKeys.forEach(key => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = styleData[key].name;
+        styleSelect.appendChild(opt);
+      });
+
+      // プルダウンと「＋さらに他のスタイルを追加する」ボタンの表示制御
+      if (remainingKeys.length === 0) {
+        styleSelect.style.display = "none";
+        addMoreBtn.style.display = "none";
+      } else if (selectedStyles.length === 0 || isAddingMode) {
+        styleSelect.style.display = "block";
+        addMoreBtn.style.display = "none";
+      } else {
+        styleSelect.style.display = "none";
+        addMoreBtn.style.display = "inline-block";
+      }
+
+      // 選択された投資スタイルの解説文リストを描画
+      styleDescList.innerHTML = "";
+      selectedStyles.forEach(key => {
+        const div = document.createElement("div");
+        div.className = "style-desc-item";
+        div.textContent = styleData[key].desc;
+        styleDescList.appendChild(div);
+      });
+
+      // 右側のシミュレーション結果カード上部の選択中バー更新
+      if (selectedStyles.length > 0) {
+        selectedSummaryBar.style.display = "flex";
+        selectedSummaryBar.innerHTML =
+          '<span style="font-weight:700;">選択中のスタイル：</span>' +
+          selectedStyles.map(k => '<span class="selected-summary-chip">' + styleData[k].name + '</span>').join("");
+      } else {
+        selectedSummaryBar.style.display = "none";
+        selectedSummaryBar.innerHTML = "";
+      }
     }
 
-    function updateStyleDesc() {
-      styleDesc.textContent = styleData[styleSelect.value];
+    function addStyle(key) {
+      if (!key || !styleData[key] || selectedStyles.includes(key)) return;
+      selectedStyles.push(key);
+      isAddingMode = false; // 1つ選んだら追加ボタン表示に切り替え、押すと次のプルダウンが開く
+      renderStyleUI();
+    }
+
+    function removeStyle(key) {
+      selectedStyles = selectedStyles.filter(k => k !== key);
+      if (selectedStyles.length === 0) {
+        isAddingMode = true;
+      }
+      renderStyleUI();
+    }
+
+    styleSelect.addEventListener("change", (e) => {
+      if (e.target.value) {
+        addStyle(e.target.value);
+      }
+    });
+
+    addMoreBtn.addEventListener("click", () => {
+      isAddingMode = true;
+      renderStyleUI();
+      styleSelect.focus();
+    });
+
+    function formatYen(val) {
+      return Math.round(val).toLocaleString("ja-JP") + " 万円";
     }
 
     function setRateMode(mode) {
@@ -472,7 +728,6 @@
       });
     }
 
-    styleSelect.addEventListener("change", updateStyleDesc);
     [targetAmount, initialAmount, monthlyContribution, yearsRange].forEach(el => {
       el.addEventListener("input", calculate);
     });
@@ -493,7 +748,7 @@
 
     window.addEventListener("resize", calculate);
 
-    updateStyleDesc();
+    renderStyleUI();
     calculate();
   </script>
 </body>
