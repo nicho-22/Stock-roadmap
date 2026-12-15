@@ -13,12 +13,12 @@
       line-height: 1.6;
       padding: 20px 16px 40px;
     }
-    .container { max-width: 1024px; margin: 0 auto; }
+    .container { max-width: 1080px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 28px; }
     header h1 { font-size: 1.6rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
     header p { font-size: 0.875rem; color: #64748b; }
     .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 900px) { .grid { grid-template-columns: 5fr 7fr; } }
+    @media (min-width: 920px) { .grid { grid-template-columns: 5.5fr 6.5fr; } }
     .card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -41,10 +41,10 @@
     .val-badge { font-size: 0.9rem; font-weight: 700; color: #2563eb; }
     select, input[type="number"] {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #0f172a;
       background-color: #ffffff;
     }
@@ -105,7 +105,7 @@
       color: #334155;
       font-size: 0.8rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s;
@@ -115,24 +115,73 @@
       border-color: #64748b;
       color: #0f172a;
     }
-    .style-desc-list {
-      margin-top: 10px;
+
+    /* スタイル別カード */
+    .style-cards-container {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 14px;
+      margin-top: 12px;
     }
-    .style-desc-item {
-      padding: 10px 12px;
-      background-color: #eff6ff;
+    .style-config-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .style-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .style-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .style-remove-link {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .style-remove-link:hover { color: #dc2626; }
+    .style-card-desc {
+      font-size: 0.76rem;
       color: #1e3a8a;
+      background: #eff6ff;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .style-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .mini-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .style-rate-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
-      font-size: 0.78rem;
-      line-height: 1.5;
-      border-left: 3px solid #2563eb;
+      padding: 10px;
     }
 
     input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
-    .divider { border-top: 1px solid #f1f5f9; padding-top: 16px; margin-top: 16px; }
+    .divider { border-top: 1px solid #e2e8f0; padding-top: 16px; margin-top: 16px; }
     .toggle-group {
       display: inline-flex;
       background: #f1f5f9;
@@ -142,9 +191,9 @@
     }
     .toggle-btn {
       border: none;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       background: transparent;
@@ -152,20 +201,21 @@
       transition: all 0.15s;
     }
     .toggle-btn.active { background: #2563eb; color: #ffffff; }
-    .rate-controls { display: flex; align-items: center; gap: 12px; }
+    .rate-controls { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
     .rate-controls input[type="range"] { flex: 2; }
-    .rate-input-wrap { position: relative; flex: 1; min-width: 95px; }
-    .rate-input-wrap input { padding-right: 26px; }
+    .rate-input-wrap { position: relative; flex: 1; min-width: 88px; }
+    .rate-input-wrap input { padding: 7px 24px 7px 8px; font-size: 0.88rem; }
     .rate-unit {
       position: absolute;
-      right: 10px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #64748b;
       font-weight: 700;
     }
-    .rate-note { font-size: 0.75rem; color: #64748b; text-align: right; margin-top: 6px; }
+    .rate-note { font-size: 0.72rem; color: #64748b; text-align: right; margin-top: 4px; }
+
     .right-col { display: flex; flex-direction: column; gap: 24px; }
     .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
     @media (min-width: 560px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -184,27 +234,44 @@
     }
     .status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .status-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-    .selected-summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 12px;
-      background: #f8fafc;
+
+    /* スタイル別内訳テーブル */
+    .breakdown-section {
+      margin-bottom: 18px;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      font-size: 0.78rem;
-      color: #475569;
+      border-radius: 12px;
+      overflow: hidden;
     }
-    .selected-summary-chip {
-      background: #dbeafe;
-      color: #1e40af;
+    .breakdown-header {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
     }
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .breakdown-table th, .breakdown-table td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .breakdown-table th:first-child, .breakdown-table td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .breakdown-table th {
+      background: #f8fafc;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .breakdown-table tr:last-child td { border-bottom: none; }
+
     .chart-wrap { width: 100%; overflow-x: auto; }
     canvas { width: 100%; height: 240px; display: block; }
     .legend { display: flex; justify-content: center; gap: 18px; font-size: 0.75rem; color: #475569; margin-top: 8px; }
@@ -240,68 +307,20 @@
   <div class="container">
     <header>
       <h1>株式投資 目標設定ロードマップツール</h1>
-      <p>投資スタイル・目標金額・期間・利回り（年利／月利）から、資産推移と達成までのステップをシミュレーションします。</p>
+      <p>目標金額・期間・投資スタイル別の資金と利回り（年利／月利）から、合計資産推移と達成ステップをシミュレーションします。</p>
     </header>
 
     <div class="grid">
       <div class="card">
         <h2>1. 条件の設定</h2>
 
+        <!-- 共通設定：目標資産額・目標期間 -->
         <div class="form-group">
           <div class="label-row">
-            <label for="styleSelect">投資スタイル（複数選択可）</label>
-            <span class="hint" id="selectedCountHint">未選択</span>
-          </div>
-
-          <!-- 選択済みの投資スタイル一覧（タグ） -->
-          <div id="selectedTags" class="selected-tags"></div>
-
-          <!-- 選択プルダウン＆追加ボタン -->
-          <div class="style-selector-wrap">
-            <select id="styleSelect">
-              <option value="">＋ 投資スタイルを選択してください...</option>
-              <option value="jp_stock">日本株</option>
-              <option value="us_stock">米国株</option>
-              <option value="jp_option">日本株オプション</option>
-              <option value="us_option">米国株オプション</option>
-              <option value="nk225_futures">日経225先物</option>
-              <option value="nk225_option">日経225オプション</option>
-              <option value="index_fund">インデックス投資信託</option>
-              <option value="active_fund">アクティブ投資信託</option>
-              <option value="etf">ETF</option>
-              <option value="reit">REIT</option>
-              <option value="fx">FX</option>
-              <option value="gold">GOLD</option>
-            </select>
-            <button type="button" id="addMoreBtn" class="add-more-btn" style="display:none;">＋ さらに他のスタイルを追加する</button>
-          </div>
-
-          <!-- 選択された投資スタイルの特徴・リスク目安 -->
-          <div id="styleDescList" class="style-desc-list"></div>
-        </div>
-
-        <div class="form-group">
-          <div class="label-row">
-            <label for="targetAmount">目標資産額（万円）</label>
+            <label for="targetAmount">目標資産額（合計・万円）</label>
             <span class="hint">例: 3,000万円</span>
           </div>
           <input type="number" id="targetAmount" value="3000" min="10" max="100000" step="10">
-        </div>
-
-        <div class="form-group">
-          <div class="label-row">
-            <label for="initialAmount">初期投資資金（万円）</label>
-            <span class="hint">例: 100万円</span>
-          </div>
-          <input type="number" id="initialAmount" value="100" min="0" max="50000" step="10">
-        </div>
-
-        <div class="form-group">
-          <div class="label-row">
-            <label for="monthlyContribution">毎月の積立額（万円）</label>
-            <span class="hint">例: 5万円</span>
-          </div>
-          <input type="number" id="monthlyContribution" value="5" min="0" max="1000" step="0.5">
         </div>
 
         <div class="form-group">
@@ -314,29 +333,66 @@
 
         <div class="divider">
           <div class="label-row">
-            <label for="rateInput">想定利回り（手動設定）</label>
-            <div class="toggle-group">
-              <button type="button" id="btnAnnual" class="toggle-btn active">年利 (%)</button>
-              <button type="button" id="btnMonthly" class="toggle-btn">月利 (%)</button>
+            <label for="styleSelect">投資スタイル（複数選択可）</label>
+            <span class="hint" id="selectedCountHint">未選択（標準入力モード）</span>
+          </div>
+
+          <!-- 選択済みタグ -->
+          <div id="selectedTags" class="selected-tags"></div>
+
+          <!-- プルダウン＆追加ボタン -->
+          <div class="style-selector-wrap">
+            <select id="styleSelect">
+              <option value="">▼ 投資スタイルを選択してください...</option>
+            </select>
+            <button type="button" id="addMoreBtn" class="add-more-btn" style="display:none;">＋ さらに他のスタイルを追加する</button>
+          </div>
+
+          <!-- 未選択時の標準入力エリア -->
+          <div id="defaultInputsArea" style="margin-top: 16px;">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="defaultInitial">初期投資資金（万円）</label>
+                <span class="hint">例: 100万円</span>
+              </div>
+              <input type="number" id="defaultInitial" value="100" min="0" max="50000" step="10">
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="defaultMonthly">毎月の積立額（万円）</label>
+                <span class="hint">例: 5万円</span>
+              </div>
+              <input type="number" id="defaultMonthly" value="5" min="0" max="1000" step="0.5">
+            </div>
+
+            <div>
+              <div class="label-row">
+                <label for="defaultRateInput">想定利回り（手動設定）</label>
+                <div class="toggle-group">
+                  <button type="button" id="defaultBtnAnnual" class="toggle-btn active">年利 (%)</button>
+                  <button type="button" id="defaultBtnMonthly" class="toggle-btn">月利 (%)</button>
+                </div>
+              </div>
+              <div class="rate-controls">
+                <input type="range" id="defaultRateRange" value="7.0" min="0" max="20" step="0.1">
+                <div class="rate-input-wrap">
+                  <input type="number" id="defaultRateInput" value="7.0" min="0" max="20" step="0.1">
+                  <span class="rate-unit">%</span>
+                </div>
+              </div>
+              <p id="defaultRateNote" class="rate-note">※年利ベースで月次複利計算を行います（最大20%）</p>
             </div>
           </div>
-          <div class="rate-controls">
-            <input type="range" id="rateRange" value="7.0" min="0" max="20" step="0.1">
-            <div class="rate-input-wrap">
-              <input type="number" id="rateInput" value="7.0" min="0" max="20" step="0.1">
-              <span class="rate-unit">%</span>
-            </div>
-          </div>
-          <p id="rateNote" class="rate-note">※年利ベースで月次複利計算を行います（最大20%）</p>
+
+          <!-- 複数選択時：スタイルごとの個別入力カード一覧 -->
+          <div id="styleCardsContainer" class="style-cards-container"></div>
         </div>
       </div>
 
       <div class="right-col">
         <div class="card">
-          <h2>2. シミュレーション結果</h2>
-
-          <!-- 選択中の投資スタイル表示バー -->
-          <div id="selectedSummaryBar" class="selected-summary-bar" style="display:none;"></div>
+          <h2>2. シミュレーション結果（合計）</h2>
 
           <div class="summary-grid">
             <div class="stat-box">
@@ -354,6 +410,25 @@
           </div>
 
           <div id="statusBanner" class="status-banner"></div>
+
+          <!-- スタイル別最終結果の内訳テーブル（複数・1つ以上選択時に表示） -->
+          <div id="breakdownSection" class="breakdown-section" style="display:none;">
+            <div class="breakdown-header">投資スタイル別の最終予想内訳</div>
+            <div style="overflow-x:auto;">
+              <table class="breakdown-table">
+                <thead>
+                  <tr>
+                    <th>投資スタイル</th>
+                    <th>設定利回り</th>
+                    <th>累計元本</th>
+                    <th>運用収益</th>
+                    <th>最終資産額</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
 
           <div class="chart-wrap">
             <canvas id="assetChart" width="600" height="240"></canvas>
@@ -380,102 +455,166 @@
     const styleData = {
       jp_stock: {
         name: "日本株",
-        desc: "【日本株】国内上場企業の株式投資。為替リスクがなく、配当金や株主優待、値上がり益（キャピタルゲイン）を組み合わせた運用が可能です。"
+        desc: "国内上場企業の株式投資。為替リスクがなく、配当金や株主優待、値上がり益を組み合わせた運用が可能です。",
+        defaultInitial: 100,
+        defaultMonthly: 3,
+        defaultRate: 5.0,
+        defaultMode: "annual"
       },
       us_stock: {
         name: "米国株",
-        desc: "【米国株】世界最大規模の米国市場への株式投資。高い成長性や連続増配銘柄が豊富で、長期の資産形成に広く活用されます（為替変動の影響を受けます）。"
+        desc: "世界最大規模の米国市場への株式投資。高い成長性や連続増配銘柄が豊富で、長期の資産形成に活用されます。",
+        defaultInitial: 100,
+        defaultMonthly: 5,
+        defaultRate: 8.0,
+        defaultMode: "annual"
       },
       jp_option: {
         name: "日本株オプション",
-        desc: "【日本株オプション】国内個別株・ETFを対象としたオプション取引（かぶオプ等）。ターゲットバイイングやカバードコールでプレミアム収入を狙います。"
+        desc: "国内個別株・ETFを対象としたオプション取引。ターゲットバイイングやカバードコールでプレミアム収入を狙います。",
+        defaultInitial: 100,
+        defaultMonthly: 0,
+        defaultRate: 1.5,
+        defaultMode: "monthly"
       },
       us_option: {
         name: "米国株オプション",
-        desc: "【米国株オプション】流動性の高い米国個別株・ETFのオプション取引。プット売りによる割安取得やプレミアム獲得など柔軟な戦略が組めます。"
+        desc: "流動性の高い米国個別株・ETFのオプション取引。プット売りによる割安取得やプレミアム獲得など柔軟な戦略が組めます。",
+        defaultInitial: 100,
+        defaultMonthly: 0,
+        defaultRate: 2.0,
+        defaultMode: "monthly"
       },
       nk225_futures: {
         name: "日経225先物",
-        desc: "【日経225先物】日経平均株価を対象とした先物取引。レバレッジを活用して上昇・下落の双方で収益機会を狙えます（証拠金管理が重要です）。"
+        desc: "日経平均株価を対象とした先物取引。レバレッジを活用して上昇・下落の双方で収益機会を狙えます（証拠金管理が重要）。",
+        defaultInitial: 100,
+        defaultMonthly: 0,
+        defaultRate: 2.0,
+        defaultMode: "monthly"
       },
       nk225_option: {
         name: "日経225オプション",
-        desc: "【日経225オプション】日経平均株価を対象としたオプション取引。相場観に応じた買い戦略や、時間経過を味方につける売り戦略・ヘッジに活用されます。"
+        desc: "日経平均株価を対象としたオプション取引。相場観に応じた買い戦略や、時間経過を味方につける売り戦略に活用されます。",
+        defaultInitial: 100,
+        defaultMonthly: 0,
+        defaultRate: 2.0,
+        defaultMode: "monthly"
       },
       index_fund: {
         name: "インデックス投資信託",
-        desc: "【インデックス投資信託】日経平均やS&P500などの指数に連動する投資信託。低コストで分散投資ができ、長期の積立運用に適しています。"
+        desc: "日経平均やS&P500などの指数に連動する投資信託。低コストで分散投資ができ、長期の積立運用に適しています。",
+        defaultInitial: 50,
+        defaultMonthly: 5,
+        defaultRate: 6.0,
+        defaultMode: "annual"
       },
       active_fund: {
         name: "アクティブ投資信託",
-        desc: "【アクティブ投資信託】ファンドマネージャーが銘柄選定を行い、市場平均を上回るリターンを目指す投資信託です。"
+        desc: "ファンドマネージャーが銘柄選定を行い、市場平均を上回るリターンを目指す投資信託です。",
+        defaultInitial: 50,
+        defaultMonthly: 3,
+        defaultRate: 7.0,
+        defaultMode: "annual"
       },
       etf: {
         name: "ETF",
-        desc: "【ETF（上場投資信託）】株式市場でリアルタイムに売買できる投資信託。指数連動型から高配当型、セクター別まで幅広い選択肢があります。"
+        desc: "株式市場でリアルタイムに売買できる上場投資信託。指数連動型から高配当型、セクター別まで幅広い選択肢があります。",
+        defaultInitial: 100,
+        defaultMonthly: 3,
+        defaultRate: 6.0,
+        defaultMode: "annual"
       },
       reit: {
         name: "REIT",
-        desc: "【REIT（不動産投資信託）】オフィスビルや商業施設・物流施設などの不動産に分散投資し、賃料収入を中心とした比較的高い分配金を狙う商品です。"
+        desc: "オフィスビルや商業施設・物流施設などの不動産に分散投資し、賃料収入を中心とした比較的高い分配金を狙う商品です。",
+        defaultInitial: 100,
+        defaultMonthly: 2,
+        defaultRate: 4.5,
+        defaultMode: "annual"
       },
       fx: {
         name: "FX",
-        desc: "【FX（外国為替証拠金取引）】通貨間の為替差益やスワップポイントを狙う取引。レバレッジや資金管理を徹底した運用が求められます。"
+        desc: "通貨間の為替差益やスワップポイントを狙う取引。レバレッジや資金管理を徹底した運用が求められます。",
+        defaultInitial: 50,
+        defaultMonthly: 0,
+        defaultRate: 1.5,
+        defaultMode: "monthly"
       },
       gold: {
         name: "GOLD",
-        desc: "【GOLD（金）】インフレや地政学リスク・通貨価値下落への備え（守りの資産）として有効で、株式との分散効果が高い実物資産です。"
+        desc: "インフレや地政学リスク・通貨価値下落への備え（守りの資産）として有効で、株式との分散効果が高い実物資産です。",
+        defaultInitial: 50,
+        defaultMonthly: 2,
+        defaultRate: 4.0,
+        defaultMode: "annual"
       }
     };
 
     const allStyleKeys = Object.keys(styleData);
-    let selectedStyles = [];
+    // 選択されたスタイルの設定リスト: [{ key, initial, monthly, rate, rateMode }]
+    let activeConfigs = [];
     let isAddingMode = true;
-    let rateMode = "annual";
 
+    // 未選択時（デフォルト）の入力状態
+    let defaultConfig = {
+      initial: 100,
+      monthly: 5,
+      rate: 7.0,
+      rateMode: "annual"
+    };
+
+    const targetAmount = document.getElementById("targetAmount");
+    const yearsRange = document.getElementById("yearsRange");
+    const yearsLabel = document.getElementById("yearsLabel");
     const styleSelect = document.getElementById("styleSelect");
     const selectedTags = document.getElementById("selectedTags");
     const addMoreBtn = document.getElementById("addMoreBtn");
-    const styleDescList = document.getElementById("styleDescList");
     const selectedCountHint = document.getElementById("selectedCountHint");
-    const selectedSummaryBar = document.getElementById("selectedSummaryBar");
+    const defaultInputsArea = document.getElementById("defaultInputsArea");
+    const styleCardsContainer = document.getElementById("styleCardsContainer");
 
-    const targetAmount = document.getElementById("targetAmount");
-    const initialAmount = document.getElementById("initialAmount");
-    const monthlyContribution = document.getElementById("monthlyContribution");
-    const yearsRange = document.getElementById("yearsRange");
-    const yearsLabel = document.getElementById("yearsLabel");
-    const btnAnnual = document.getElementById("btnAnnual");
-    const btnMonthly = document.getElementById("btnMonthly");
-    const rateRange = document.getElementById("rateRange");
-    const rateInput = document.getElementById("rateInput");
-    const rateNote = document.getElementById("rateNote");
+    const defaultInitial = document.getElementById("defaultInitial");
+    const defaultMonthly = document.getElementById("defaultMonthly");
+    const defaultBtnAnnual = document.getElementById("defaultBtnAnnual");
+    const defaultBtnMonthly = document.getElementById("defaultBtnMonthly");
+    const defaultRateRange = document.getElementById("defaultRateRange");
+    const defaultRateInput = document.getElementById("defaultRateInput");
+    const defaultRateNote = document.getElementById("defaultRateNote");
+
+    const breakdownSection = document.getElementById("breakdownSection");
+    const breakdownBody = document.getElementById("breakdownBody");
+
+    function formatYen(val) {
+      return Math.round(val).toLocaleString("ja-JP") + " 万円";
+    }
 
     function renderStyleUI() {
-      // 選択数ヒント更新
-      selectedCountHint.textContent = selectedStyles.length > 0
-        ? selectedStyles.length + "個選択中"
-        : "未選択";
+      const selectedKeys = activeConfigs.map(c => c.key);
 
-      // 選択済みタグの描画
+      selectedCountHint.textContent = activeConfigs.length > 0
+        ? activeConfigs.length + "個のスタイルで合算中"
+        : "未選択（標準入力モード）";
+
+      // 選択済みタグ
       selectedTags.innerHTML = "";
-      selectedStyles.forEach(key => {
+      activeConfigs.forEach(cfg => {
         const tag = document.createElement("span");
         tag.className = "style-tag";
         tag.innerHTML =
-          '<span>' + styleData[key].name + '</span>' +
-          '<button type="button" title="削除" aria-label="' + styleData[key].name + 'を削除">×</button>';
-        tag.querySelector("button").addEventListener("click", () => removeStyle(key));
+          '<span>' + styleData[cfg.key].name + '</span>' +
+          '<button type="button" title="削除" aria-label="' + styleData[cfg.key].name + 'を削除">×</button>';
+        tag.querySelector("button").addEventListener("click", () => removeStyle(cfg.key));
         selectedTags.appendChild(tag);
       });
 
-      // プルダウンの選択肢を再構築（選択済みの項目は非表示／無効化）
-      const remainingKeys = allStyleKeys.filter(k => !selectedStyles.includes(k));
+      // プルダウン再構築
+      const remainingKeys = allStyleKeys.filter(k => !selectedKeys.includes(k));
       styleSelect.innerHTML = "";
 
       const placeholder = document.createElement("option");
       placeholder.value = "";
-      placeholder.textContent = selectedStyles.length === 0
+      placeholder.textContent = activeConfigs.length === 0
         ? "▼ 投資スタイルを選択してください..."
         : "▼ 追加する投資スタイルを選択...";
       styleSelect.appendChild(placeholder);
@@ -487,11 +626,10 @@
         styleSelect.appendChild(opt);
       });
 
-      // プルダウンと「＋さらに他のスタイルを追加する」ボタンの表示制御
       if (remainingKeys.length === 0) {
         styleSelect.style.display = "none";
         addMoreBtn.style.display = "none";
-      } else if (selectedStyles.length === 0 || isAddingMode) {
+      } else if (activeConfigs.length === 0 || isAddingMode) {
         styleSelect.style.display = "block";
         addMoreBtn.style.display = "none";
       } else {
@@ -499,40 +637,155 @@
         addMoreBtn.style.display = "inline-block";
       }
 
-      // 選択された投資スタイルの解説文リストを描画
-      styleDescList.innerHTML = "";
-      selectedStyles.forEach(key => {
-        const div = document.createElement("div");
-        div.className = "style-desc-item";
-        div.textContent = styleData[key].desc;
-        styleDescList.appendChild(div);
-      });
-
-      // 右側のシミュレーション結果カード上部の選択中バー更新
-      if (selectedStyles.length > 0) {
-        selectedSummaryBar.style.display = "flex";
-        selectedSummaryBar.innerHTML =
-          '<span style="font-weight:700;">選択中のスタイル：</span>' +
-          selectedStyles.map(k => '<span class="selected-summary-chip">' + styleData[k].name + '</span>').join("");
+      // 未選択時はデフォルト入力を表示、1つ以上選択時はスタイル個別カードを表示
+      if (activeConfigs.length === 0) {
+        defaultInputsArea.style.display = "block";
+        styleCardsContainer.innerHTML = "";
       } else {
-        selectedSummaryBar.style.display = "none";
-        selectedSummaryBar.innerHTML = "";
+        defaultInputsArea.style.display = "none";
+        renderStyleCards();
       }
+    }
+
+    function renderStyleCards() {
+      styleCardsContainer.innerHTML = "";
+
+      activeConfigs.forEach((cfg) => {
+        const meta = styleData[cfg.key];
+        const card = document.createElement("div");
+        card.className = "style-config-card";
+
+        const isAnnual = cfg.rateMode === "annual";
+        const noteText = isAnnual
+          ? "※年利ベースで月次複利計算（最大20%）"
+          : "※毎月設定した月利で複利運用（最大20%）";
+
+        card.innerHTML =
+          '<div class="style-card-header">' +
+            '<span class="style-card-title">■ ' + meta.name + '</span>' +
+            '<button type="button" class="style-remove-link">このスタイルを削除</button>' +
+          '</div>' +
+          '<div class="style-card-desc">' + meta.desc + '</div>' +
+          '<div class="style-inputs-grid">' +
+            '<div>' +
+              '<label class="mini-label">初期投資資金（万円）</label>' +
+              '<input type="number" class="inp-initial" value="' + cfg.initial + '" min="0" max="50000" step="10">' +
+            '</div>' +
+            '<div>' +
+              '<label class="mini-label">毎月の積立額（万円）</label>' +
+              '<input type="number" class="inp-monthly" value="' + cfg.monthly + '" min="0" max="1000" step="0.5">' +
+            '</div>' +
+          '</div>' +
+          '<div class="style-rate-box">' +
+            '<div class="label-row" style="margin-bottom:2px;">' +
+              '<span class="mini-label" style="margin-bottom:0;">想定利回り（手動設定）</span>' +
+              '<div class="toggle-group">' +
+                '<button type="button" class="toggle-btn btn-ann ' + (isAnnual ? 'active' : '') + '">年利 (%)</button>' +
+                '<button type="button" class="toggle-btn btn-mon ' + (!isAnnual ? 'active' : '') + '">月利 (%)</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rate-controls">' +
+              '<input type="range" class="inp-rate-range" value="' + cfg.rate + '" min="0" max="20" step="0.1">' +
+              '<div class="rate-input-wrap">' +
+                '<input type="number" class="inp-rate-num" value="' + cfg.rate + '" min="0" max="20" step="0.1">' +
+                '<span class="rate-unit">%</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="rate-note rate-note-el">' + noteText + '</p>' +
+          '</div>';
+
+        // イベント登録
+        card.querySelector(".style-remove-link").addEventListener("click", () => removeStyle(cfg.key));
+
+        const inpInit = card.querySelector(".inp-initial");
+        const inpMon = card.querySelector(".inp-monthly");
+        const btnAnn = card.querySelector(".btn-ann");
+        const btnMon = card.querySelector(".btn-mon");
+        const inpRange = card.querySelector(".inp-rate-range");
+        const inpNum = card.querySelector(".inp-rate-num");
+        const noteEl = card.querySelector(".rate-note-el");
+
+        inpInit.addEventListener("input", (e) => {
+          cfg.initial = parseFloat(e.target.value) || 0;
+          calculate();
+        });
+
+        inpMon.addEventListener("input", (e) => {
+          cfg.monthly = parseFloat(e.target.value) || 0;
+          calculate();
+        });
+
+        btnAnn.addEventListener("click", () => {
+          cfg.rateMode = "annual";
+          btnAnn.classList.add("active");
+          btnMon.classList.remove("active");
+          noteEl.textContent = "※年利ベースで月次複利計算（最大20%）";
+          calculate();
+        });
+
+        btnMon.addEventListener("click", () => {
+          cfg.rateMode = "monthly";
+          btnMon.classList.add("active");
+          btnAnn.classList.remove("active");
+          noteEl.textContent = "※毎月設定した月利で複利運用（最大20%）";
+          calculate();
+        });
+
+        inpRange.addEventListener("input", (e) => {
+          cfg.rate = parseFloat(e.target.value) || 0;
+          inpNum.value = cfg.rate;
+          calculate();
+        });
+
+        inpNum.addEventListener("input", (e) => {
+          let val = parseFloat(e.target.value);
+          if (isNaN(val) || val < 0) val = 0;
+          if (val > 20) {
+            val = 20;
+            e.target.value = 20;
+          }
+          cfg.rate = val;
+          inpRange.value = val;
+          calculate();
+        });
+
+        styleCardsContainer.appendChild(card);
+      });
     }
 
     function addStyle(key) {
-      if (!key || !styleData[key] || selectedStyles.includes(key)) return;
-      selectedStyles.push(key);
-      isAddingMode = false; // 1つ選んだら追加ボタン表示に切り替え、押すと次のプルダウンが開く
+      if (!key || !styleData[key] || activeConfigs.some(c => c.key === key)) return;
+      const meta = styleData[key];
+      // 1つ目の選択時は、現在標準入力に入っていた値を引き継ぐとスムーズ
+      if (activeConfigs.length === 0) {
+        activeConfigs.push({
+          key: key,
+          initial: parseFloat(defaultInitial.value) || 0,
+          monthly: parseFloat(defaultMonthly.value) || 0,
+          rate: parseFloat(defaultRateInput.value) || 0,
+          rateMode: defaultConfig.rateMode
+        });
+      } else {
+        activeConfigs.push({
+          key: key,
+          initial: meta.defaultInitial,
+          monthly: meta.defaultMonthly,
+          rate: meta.defaultRate,
+          rateMode: meta.defaultMode
+        });
+      }
+      isAddingMode = false;
       renderStyleUI();
+      calculate();
     }
 
     function removeStyle(key) {
-      selectedStyles = selectedStyles.filter(k => k !== key);
-      if (selectedStyles.length === 0) {
+      activeConfigs = activeConfigs.filter(c => c.key !== key);
+      if (activeConfigs.length === 0) {
         isAddingMode = true;
       }
       renderStyleUI();
+      calculate();
     }
 
     styleSelect.addEventListener("change", (e) => {
@@ -547,81 +800,152 @@
       styleSelect.focus();
     });
 
-    function formatYen(val) {
-      return Math.round(val).toLocaleString("ja-JP") + " 万円";
-    }
-
-    function setRateMode(mode) {
-      rateMode = mode;
-      if (mode === "annual") {
-        btnAnnual.classList.add("active");
-        btnMonthly.classList.remove("active");
-        rateNote.textContent = "※年利ベースで月次複利計算を行います（最大20%）";
-      } else {
-        btnMonthly.classList.add("active");
-        btnAnnual.classList.remove("active");
-        rateNote.textContent = "※毎月設定した月利で複利運用した場合の試算です（最大20%）";
-      }
+    // 標準入力モードのイベント
+    defaultInitial.addEventListener("input", (e) => {
+      defaultConfig.initial = parseFloat(e.target.value) || 0;
       calculate();
-    }
+    });
+    defaultMonthly.addEventListener("input", (e) => {
+      defaultConfig.monthly = parseFloat(e.target.value) || 0;
+      calculate();
+    });
+    defaultBtnAnnual.addEventListener("click", () => {
+      defaultConfig.rateMode = "annual";
+      defaultBtnAnnual.classList.add("active");
+      defaultBtnMonthly.classList.remove("active");
+      defaultRateNote.textContent = "※年利ベースで月次複利計算を行います（最大20%）";
+      calculate();
+    });
+    defaultBtnMonthly.addEventListener("click", () => {
+      defaultConfig.rateMode = "monthly";
+      defaultBtnMonthly.classList.add("active");
+      defaultBtnAnnual.classList.remove("active");
+      defaultRateNote.textContent = "※毎月設定した月利で複利運用した場合の試算です（最大20%）";
+      calculate();
+    });
+    defaultRateRange.addEventListener("input", (e) => {
+      defaultConfig.rate = parseFloat(e.target.value) || 0;
+      defaultRateInput.value = defaultConfig.rate;
+      calculate();
+    });
+    defaultRateInput.addEventListener("input", (e) => {
+      let val = parseFloat(e.target.value);
+      if (isNaN(val) || val < 0) val = 0;
+      if (val > 20) {
+        val = 20;
+        e.target.value = 20;
+      }
+      defaultConfig.rate = val;
+      defaultRateRange.value = val;
+      calculate();
+    });
 
     function calculate() {
       const target = parseFloat(targetAmount.value) || 0;
-      const initial = parseFloat(initialAmount.value) || 0;
-      const monthly = parseFloat(monthlyContribution.value) || 0;
       const years = parseInt(yearsRange.value, 10) || 1;
-      let rate = parseFloat(rateInput.value);
-      if (isNaN(rate) || rate < 0) rate = 0;
-      if (rate > 20) rate = 20;
+      const totalMonths = years * 12;
 
       yearsLabel.textContent = years + "年";
 
-      const monthlyRate = rateMode === "annual" ? (rate / 100) / 12 : (rate / 100);
-      const totalMonths = years * 12;
+      // 計算対象リスト（未選択ならdefaultConfigを1件として計算）
+      const items = activeConfigs.length > 0
+        ? activeConfigs
+        : [{ key: "default", initial: defaultConfig.initial, monthly: defaultConfig.monthly, rate: defaultConfig.rate, rateMode: defaultConfig.rateMode }];
 
-      let balance = initial;
-      let principal = initial;
+      // 各アイテムごとの状態初期化
+      const simStates = items.map(item => {
+        const rate = Math.min(20, Math.max(0, parseFloat(item.rate) || 0));
+        const monthlyRate = item.rateMode === "annual" ? (rate / 100) / 12 : (rate / 100);
+        return {
+          key: item.key,
+          name: item.key === "default" ? "標準設定" : styleData[item.key].name,
+          rateLabel: (item.rateMode === "annual" ? "年利 " : "月利 ") + rate.toFixed(1) + "%",
+          balance: parseFloat(item.initial) || 0,
+          principal: parseFloat(item.initial) || 0,
+          monthly: parseFloat(item.monthly) || 0,
+          monthlyRate: monthlyRate
+        };
+      });
+
+      const initialTotalBalance = simStates.reduce((s, st) => s + st.balance, 0);
+      const initialTotalPrincipal = simStates.reduce((s, st) => s + st.principal, 0);
 
       const labels = ["現在"];
-      const principalHistory = [initial];
+      const principalHistory = [Math.round(initialTotalPrincipal)];
       const profitHistory = [0];
       const yearlySnapshots = [];
 
       let achievedYear = null;
-      if (balance >= target && target > 0) achievedYear = 0;
+      if (initialTotalBalance >= target && target > 0) achievedYear = 0;
 
       for (let m = 1; m <= totalMonths; m++) {
-        balance = balance * (1 + monthlyRate) + monthly;
-        principal += monthly;
+        let monthTotalBalance = 0;
+        let monthTotalPrincipal = 0;
 
-        if (achievedYear === null && balance >= target && target > 0) {
+        for (let i = 0; i < simStates.length; i++) {
+          const st = simStates[i];
+          st.balance = st.balance * (1 + st.monthlyRate) + st.monthly;
+          st.principal += st.monthly;
+          monthTotalBalance += st.balance;
+          monthTotalPrincipal += st.principal;
+        }
+
+        if (achievedYear === null && monthTotalBalance >= target && target > 0) {
           achievedYear = (m / 12).toFixed(1);
         }
 
         if (m % 12 === 0) {
           const y = m / 12;
           labels.push(y + "年");
-          principalHistory.push(Math.round(principal));
-          profitHistory.push(Math.max(0, Math.round(balance - principal)));
-          yearlySnapshots.push({ year: y, balance: balance, principal: principal });
+          principalHistory.push(Math.round(monthTotalPrincipal));
+          profitHistory.push(Math.max(0, Math.round(monthTotalBalance - monthTotalPrincipal)));
+          yearlySnapshots.push({
+            year: y,
+            balance: monthTotalBalance,
+            principal: monthTotalPrincipal
+          });
         }
       }
 
-      const finalProfit = balance - principal;
-      document.getElementById("finalBalance").textContent = formatYen(balance);
-      document.getElementById("totalPrincipal").textContent = formatYen(principal);
-      document.getElementById("totalProfit").textContent = (finalProfit >= 0 ? "+" : "") + formatYen(finalProfit);
+      const finalTotalBalance = simStates.reduce((s, st) => s + st.balance, 0);
+      const finalTotalPrincipal = simStates.reduce((s, st) => s + st.principal, 0);
+      const finalTotalProfit = finalTotalBalance - finalTotalPrincipal;
+
+      document.getElementById("finalBalance").textContent = formatYen(finalTotalBalance);
+      document.getElementById("totalPrincipal").textContent = formatYen(finalTotalPrincipal);
+      document.getElementById("totalProfit").textContent = (finalTotalProfit >= 0 ? "+" : "") + formatYen(finalTotalProfit);
 
       const statusBanner = document.getElementById("statusBanner");
-      if (balance >= target) {
+      if (finalTotalBalance >= target) {
         statusBanner.className = "status-banner status-ok";
         statusBanner.textContent = achievedYear === 0
           ? "すでに目標金額（" + formatYen(target) + "）を達成しています！"
           : "約 " + achievedYear + " 年目で目標金額（" + formatYen(target) + "）を達成見込みです！";
       } else {
-        const diff = target - balance;
+        const diff = target - finalTotalBalance;
         statusBanner.className = "status-banner status-warn";
         statusBanner.textContent = "目標達成まであと " + formatYen(diff) + " 不足しています（期間・積立額・利回りを調整してみてください）";
+      }
+
+      // スタイル別内訳テーブルの描画
+      if (activeConfigs.length > 0) {
+        breakdownSection.style.display = "block";
+        breakdownBody.innerHTML = simStates.map(st => {
+          const prof = st.balance - st.principal;
+          const profStr = (prof >= 0 ? "+" : "") + formatYen(prof);
+          return (
+            "<tr>" +
+              "<td>" + st.name + "</td>" +
+              "<td>" + st.rateLabel + "</td>" +
+              "<td>" + formatYen(st.principal) + "</td>" +
+              '<td style="color:#059669;font-weight:700;">' + profStr + "</td>" +
+              '<td style="color:#2563eb;font-weight:700;">' + formatYen(st.balance) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      } else {
+        breakdownSection.style.display = "none";
+        breakdownBody.innerHTML = "";
       }
 
       drawChart(labels, principalHistory, profitHistory);
@@ -728,24 +1052,8 @@
       });
     }
 
-    [targetAmount, initialAmount, monthlyContribution, yearsRange].forEach(el => {
-      el.addEventListener("input", calculate);
-    });
-
-    btnAnnual.addEventListener("click", () => setRateMode("annual"));
-    btnMonthly.addEventListener("click", () => setRateMode("monthly"));
-
-    rateRange.addEventListener("input", (e) => {
-      rateInput.value = e.target.value;
-      calculate();
-    });
-    rateInput.addEventListener("input", (e) => {
-      let val = parseFloat(e.target.value);
-      if (val > 20) { val = 20; e.target.value = 20; }
-      if (val >= 0) rateRange.value = val;
-      calculate();
-    });
-
+    targetAmount.addEventListener("input", calculate);
+    yearsRange.addEventListener("input", calculate);
     window.addEventListener("resize", calculate);
 
     renderStyleUI();
