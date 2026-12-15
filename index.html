@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式投資 目標設定ロードマップツール</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 20px 16px 40px;
+    }
+    .container { max-width: 1024px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.6rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    header p { font-size: 0.875rem; color: #64748b; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 5fr 7fr; } }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    label { font-size: 0.875rem; font-weight: 700; color: #334155; }
+    .hint { font-size: 0.75rem; color: #94a3b8; }
+    .val-badge { font-size: 0.9rem; font-weight: 700; color: #2563eb; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+    select { background-color: #f8fafc; cursor: pointer; }
+    input[type="number"] { text-align: right; font-weight: 700; }
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .style-desc {
+      margin-top: 8px;
+      padding: 12px;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+    .divider { border-top: 1px solid #f1f5f9; padding-top: 16px; margin-top: 16px; }
+    .toggle-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .toggle-btn {
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: #475569;
+      transition: all 0.15s;
+    }
+    .toggle-btn.active { background: #2563eb; color: #ffffff; }
+    .rate-controls { display: flex; align-items: center; gap: 12px; }
+    .rate-controls input[type="range"] { flex: 2; }
+    .rate-input-wrap { position: relative; flex: 1; min-width: 95px; }
+    .rate-input-wrap input { padding-right: 26px; }
+    .rate-unit {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .rate-note { font-size: 0.75rem; color: #64748b; text-align: right; margin-top: 6px; }
+    .right-col { display: flex; flex-direction: column; gap: 24px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 560px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .stat-label { font-size: 0.75rem; color: #64748b; margin-bottom: 4px; }
+    .stat-value { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+    .stat-value.blue { color: #2563eb; }
+    .stat-value.green { color: #059669; }
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    canvas { width: 100%; height: 240px; display: block; }
+    .legend { display: flex; justify-content: center; gap: 18px; font-size: 0.75rem; color: #475569; margin-top: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .roadmap-list { display: flex; flex-direction: column; gap: 12px; }
+    .step-item {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .step-item.goal { background: #eff6ff; border-color: #bfdbfe; }
+    .step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+    .step-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .step-item.goal .step-badge { background: #2563eb; color: #ffffff; }
+    .step-amount { font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    .step-rate { font-size: 0.75rem; font-weight: 400; color: #64748b; }
+    .progress-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; background: #2563eb; border-radius: 999px; transition: width 0.25s ease; }
+    .step-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; }
+    footer { margin-top: 28px; text-align: center; font-size: 0.75rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>株式投資 目標設定ロードマップツール</h1>
+      <p>目標金額・期間・利回り（年利／月利）から、資産推移と達成までのステップをシミュレーションします。</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. 条件の設定</h2>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="styleSelect">投資スタイル（特徴・リスク目安）</label>
+          </div>
+          <select id="styleSelect">
+            <option value="index">インデックス積立</option>
+            <option value="dividend">高配当株投資</option>
+            <option value="growth">成長株投資</option>
+            <option value="target_buying">ターゲットバイイング（オプション活用）</option>
+          </select>
+          <div id="styleDesc" class="style-desc"></div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="targetAmount">目標資産額（万円）</label>
+            <span class="hint">例: 3,000万円</span>
+          </div>
+          <input type="number" id="targetAmount" value="3000" min="10" max="100000" step="10">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="initialAmount">初期投資資金（万円）</label>
+            <span class="hint">例: 100万円</span>
+          </div>
+          <input type="number" id="initialAmount" value="100" min="0" max="50000" step="10">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="monthlyContribution">毎月の積立額（万円）</label>
+            <span class="hint">例: 5万円</span>
+          </div>
+          <input type="number" id="monthlyContribution" value="5" min="0" max="1000" step="0.5">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="yearsRange">目標期間（年）</label>
+            <span id="yearsLabel" class="val-badge">15年</span>
+          </div>
+          <input type="range" id="yearsRange" value="15" min="1" max="40" step="1">
+        </div>
+
+        <div class="divider">
+          <div class="label-row">
+            <label for="rateInput">想定利回り（手動設定）</label>
+            <div class="toggle-group">
+              <button type="button" id="btnAnnual" class="toggle-btn active">年利 (%)</button>
+              <button type="button" id="btnMonthly" class="toggle-btn">月利 (%)</button>
+            </div>
+          </div>
+          <div class="rate-controls">
+            <input type="range" id="rateRange" value="7.0" min="0" max="20" step="0.1">
+            <div class="rate-input-wrap">
+              <input type="number" id="rateInput" value="7.0" min="0" max="20" step="0.1">
+              <span class="rate-unit">%</span>
+            </div>
+          </div>
+          <p id="rateNote" class="rate-note">※年利ベースで月次複利計算を行います（最大20%）</p>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="card">
+          <h2>2. シミュレーション結果</h2>
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div class="stat-label">最終予想資産額</div>
+              <div id="finalBalance" class="stat-value blue">0 万円</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">うち投資元本</div>
+              <div id="totalPrincipal" class="stat-value">0 万円</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">うち運用収益</div>
+              <div id="totalProfit" class="stat-value green">+0 万円</div>
+            </div>
+          </div>
+
+          <div id="statusBanner" class="status-banner"></div>
+
+          <div class="chart-wrap">
+            <canvas id="assetChart" width="600" height="240"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span>投資元本</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span>運用収益</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. 達成までのステップ・ロードマップ</h2>
+          <div id="roadmapSteps" class="roadmap-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      ※本ツールの試算結果はシミュレーション上の目安であり、将来の運用成果を保証するものではありません。税金・手数料は考慮していません。
+    </footer>
+  </div>
+
+  <script>
+    const styleData = {
+      index: "【インデックス積立】市場平均に連動する投資信託やETFを長期で積み立てる王道手法。値動きのブレを抑えつつ、複利効果で着実に資産を育てます。（一般的な目安：年利 4%〜7%）",
+      dividend: "【高配当株投資】配当利回りの高い優良企業の株式を保有し、定期的なキャッシュフロー（配当金）を得ながら再投資で雪だるま式に資産を増やします。（一般的な目安：年利 3%〜6%）",
+      growth: "【成長株投資】今後の高い業績成長が期待される企業の株式に投資し、株価の値上がり益（キャピタルゲイン）を中心に大きな資産拡大を狙います。（一般的な目安：年利 8%〜15%／変動リスク大）",
+      target_buying: "【ターゲットバイイング（オプション活用）】希望する購入価格でプットオプションを売却し、プレミアム（オプション料）を受け取りながら割安での現物取得や利回り向上を狙う戦略です。（月利ベースでの目標設計に活用されます）"
+    };
+
+    let rateMode = "annual";
+
+    const styleSelect = document.getElementById("styleSelect");
+    const styleDesc = document.getElementById("styleDesc");
+    const targetAmount = document.getElementById("targetAmount");
+    const initialAmount = document.getElementById("initialAmount");
+    const monthlyContribution = document.getElementById("monthlyContribution");
+    const yearsRange = document.getElementById("yearsRange");
+    const yearsLabel = document.getElementById("yearsLabel");
+    const btnAnnual = document.getElementById("btnAnnual");
+    const btnMonthly = document.getElementById("btnMonthly");
+    const rateRange = document.getElementById("rateRange");
+    const rateInput = document.getElementById("rateInput");
+    const rateNote = document.getElementById("rateNote");
+
+    function formatYen(val) {
+      return Math.round(val).toLocaleString("ja-JP") + " 万円";
+    }
+
+    function updateStyleDesc() {
+      styleDesc.textContent = styleData[styleSelect.value];
+    }
+
+    function setRateMode(mode) {
+      rateMode = mode;
+      if (mode === "annual") {
+        btnAnnual.classList.add("active");
+        btnMonthly.classList.remove("active");
+        rateNote.textContent = "※年利ベースで月次複利計算を行います（最大20%）";
+      } else {
+        btnMonthly.classList.add("active");
+        btnAnnual.classList.remove("active");
+        rateNote.textContent = "※毎月設定した月利で複利運用した場合の試算です（最大20%）";
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const target = parseFloat(targetAmount.value) || 0;
+      const initial = parseFloat(initialAmount.value) || 0;
+      const monthly = parseFloat(monthlyContribution.value) || 0;
+      const years = parseInt(yearsRange.value, 10) || 1;
+      let rate = parseFloat(rateInput.value);
+      if (isNaN(rate) || rate < 0) rate = 0;
+      if (rate > 20) rate = 20;
+
+      yearsLabel.textContent = years + "年";
+
+      const monthlyRate = rateMode === "annual" ? (rate / 100) / 12 : (rate / 100);
+      const totalMonths = years * 12;
+
+      let balance = initial;
+      let principal = initial;
+
+      const labels = ["現在"];
+      const principalHistory = [initial];
+      const profitHistory = [0];
+      const yearlySnapshots = [];
+
+      let achievedYear = null;
+      if (balance >= target && target > 0) achievedYear = 0;
+
+      for (let m = 1; m <= totalMonths; m++) {
+        balance = balance * (1 + monthlyRate) + monthly;
+        principal += monthly;
+
+        if (achievedYear === null && balance >= target && target > 0) {
+          achievedYear = (m / 12).toFixed(1);
+        }
+
+        if (m % 12 === 0) {
+          const y = m / 12;
+          labels.push(y + "年");
+          principalHistory.push(Math.round(principal));
+          profitHistory.push(Math.max(0, Math.round(balance - principal)));
+          yearlySnapshots.push({ year: y, balance: balance, principal: principal });
+        }
+      }
+
+      const finalProfit = balance - principal;
+      document.getElementById("finalBalance").textContent = formatYen(balance);
+      document.getElementById("totalPrincipal").textContent = formatYen(principal);
+      document.getElementById("totalProfit").textContent = (finalProfit >= 0 ? "+" : "") + formatYen(finalProfit);
+
+      const statusBanner = document.getElementById("statusBanner");
+      if (balance >= target) {
+        statusBanner.className = "status-banner status-ok";
+        statusBanner.textContent = achievedYear === 0
+          ? "すでに目標金額（" + formatYen(target) + "）を達成しています！"
+          : "約 " + achievedYear + " 年目で目標金額（" + formatYen(target) + "）を達成見込みです！";
+      } else {
+        const diff = target - balance;
+        statusBanner.className = "status-banner status-warn";
+        statusBanner.textContent = "目標達成まであと " + formatYen(diff) + " 不足しています（期間・積立額・利回りを調整してみてください）";
+      }
+
+      drawChart(labels, principalHistory, profitHistory);
+      renderRoadmap(yearlySnapshots, target, years);
+    }
+
+    function drawChart(labels, principalData, profitData) {
+      const canvas = document.getElementById("assetChart");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(320, rect.width || 600);
+      const height = 240;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const padLeft = 58;
+      const padRight = 16;
+      const padTop = 18;
+      const padBottom = 32;
+      const chartW = width - padLeft - padRight;
+      const chartH = height - padTop - padBottom;
+
+      const totals = principalData.map((p, i) => p + profitData[i]);
+      const maxVal = Math.max(100, ...totals) * 1.1;
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+
+      const gridLines = 4;
+      for (let i = 0; i <= gridLines; i++) {
+        const val = (maxVal / gridLines) * i;
+        const y = padTop + chartH - (val / maxVal) * chartH;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(width - padRight, y);
+        ctx.stroke();
+        ctx.fillText(Math.round(val).toLocaleString("ja-JP") + "万", padLeft - 6, y);
+      }
+
+      const count = labels.length;
+      const stepX = chartW / count;
+      const barW = Math.max(4, Math.min(28, stepX * 0.6));
+      const labelStep = count > 15 ? Math.ceil(count / 10) : 1;
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+
+      for (let i = 0; i < count; i++) {
+        const xCenter = padLeft + stepX * i + stepX / 2;
+        const xBar = xCenter - barW / 2;
+
+        const pH = (principalData[i] / maxVal) * chartH;
+        const rH = (profitData[i] / maxVal) * chartH;
+
+        const yP = padTop + chartH - pH;
+        const yR = yP - rH;
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(xBar, yP, barW, pH);
+
+        ctx.fillStyle = "#2563eb";
+        ctx.fillRect(xBar, yR, barW, rH);
+
+        if (i % labelStep === 0 || i === count - 1) {
+          ctx.fillStyle = "#64748b";
+          ctx.fillText(labels[i], xCenter, padTop + chartH + 8);
+        }
+      }
+    }
+
+    function renderRoadmap(snapshots, target, years) {
+      const container = document.getElementById("roadmapSteps");
+      container.innerHTML = "";
+
+      const stepYears = new Set([1, Math.ceil(years * 0.25), Math.ceil(years * 0.5), Math.ceil(years * 0.75), years]);
+      const filtered = snapshots.filter(s => stepYears.has(s.year));
+
+      filtered.forEach((step, idx) => {
+        const progress = target > 0 ? Math.min(100, Math.round((step.balance / target) * 100)) : 100;
+        const isGoal = step.balance >= target;
+
+        const div = document.createElement("div");
+        div.className = "step-item" + (isGoal ? " goal" : "");
+        div.innerHTML =
+          '<div class="step-top">' +
+            '<span class="step-badge">STEP ' + (idx + 1) + '：' + step.year + '年目</span>' +
+            '<span class="step-amount">' + formatYen(step.balance) + ' <span class="step-rate">（達成率 ' + progress + '%）</span></span>' +
+          '</div>' +
+          '<div class="progress-bg">' +
+            '<div class="progress-fill" style="width:' + progress + '%"></div>' +
+          '</div>' +
+          '<div class="step-meta">' +
+            '<span>累計元本: ' + formatYen(step.principal) + '</span>' +
+            '<span>運用益: +' + formatYen(Math.max(0, step.balance - step.principal)) + '</span>' +
+          '</div>';
+        container.appendChild(div);
+      });
+    }
+
+    styleSelect.addEventListener("change", updateStyleDesc);
+    [targetAmount, initialAmount, monthlyContribution, yearsRange].forEach(el => {
+      el.addEventListener("input", calculate);
+    });
+
+    btnAnnual.addEventListener("click", () => setRateMode("annual"));
+    btnMonthly.addEventListener("click", () => setRateMode("monthly"));
+
+    rateRange.addEventListener("input", (e) => {
+      rateInput.value = e.target.value;
+      calculate();
+    });
+    rateInput.addEventListener("input", (e) => {
+      let val = parseFloat(e.target.value);
+      if (val > 20) { val = 20; e.target.value = 20; }
+      if (val >= 0) rateRange.value = val;
+      calculate();
+    });
+
+    window.addEventListener("resize", calculate);
+
+    updateStyleDesc();
+    calculate();
+  </script>
+</body>
+</html>
