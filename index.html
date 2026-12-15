@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>株式投資 目標設定ロードマップツール</title>
+  <title>目標設定ロードマップツール</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -306,7 +306,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>株式投資 目標設定ロードマップツール</h1>
+      <h1>目標設定ロードマップツール</h1>
       <p>目標金額・期間・投資スタイル別の資金と利回り（年利／月利）から、合計資産推移と達成ステップをシミュレーションします。</p>
     </header>
 
@@ -552,11 +552,9 @@
     };
 
     const allStyleKeys = Object.keys(styleData);
-    // 選択されたスタイルの設定リスト: [{ key, initial, monthly, rate, rateMode }]
     let activeConfigs = [];
     let isAddingMode = true;
 
-    // 未選択時（デフォルト）の入力状態
     let defaultConfig = {
       initial: 100,
       monthly: 5,
@@ -596,7 +594,6 @@
         ? activeConfigs.length + "個のスタイルで合算中"
         : "未選択（標準入力モード）";
 
-      // 選択済みタグ
       selectedTags.innerHTML = "";
       activeConfigs.forEach(cfg => {
         const tag = document.createElement("span");
@@ -608,7 +605,6 @@
         selectedTags.appendChild(tag);
       });
 
-      // プルダウン再構築
       const remainingKeys = allStyleKeys.filter(k => !selectedKeys.includes(k));
       styleSelect.innerHTML = "";
 
@@ -637,7 +633,6 @@
         addMoreBtn.style.display = "inline-block";
       }
 
-      // 未選択時はデフォルト入力を表示、1つ以上選択時はスタイル個別カードを表示
       if (activeConfigs.length === 0) {
         defaultInputsArea.style.display = "block";
         styleCardsContainer.innerHTML = "";
@@ -694,7 +689,6 @@
             '<p class="rate-note rate-note-el">' + noteText + '</p>' +
           '</div>';
 
-        // イベント登録
         card.querySelector(".style-remove-link").addEventListener("click", () => removeStyle(cfg.key));
 
         const inpInit = card.querySelector(".inp-initial");
@@ -756,7 +750,6 @@
     function addStyle(key) {
       if (!key || !styleData[key] || activeConfigs.some(c => c.key === key)) return;
       const meta = styleData[key];
-      // 1つ目の選択時は、現在標準入力に入っていた値を引き継ぐとスムーズ
       if (activeConfigs.length === 0) {
         activeConfigs.push({
           key: key,
@@ -800,7 +793,6 @@
       styleSelect.focus();
     });
 
-    // 標準入力モードのイベント
     defaultInitial.addEventListener("input", (e) => {
       defaultConfig.initial = parseFloat(e.target.value) || 0;
       calculate();
@@ -847,12 +839,10 @@
 
       yearsLabel.textContent = years + "年";
 
-      // 計算対象リスト（未選択ならdefaultConfigを1件として計算）
       const items = activeConfigs.length > 0
         ? activeConfigs
         : [{ key: "default", initial: defaultConfig.initial, monthly: defaultConfig.monthly, rate: defaultConfig.rate, rateMode: defaultConfig.rateMode }];
 
-      // 各アイテムごとの状態初期化
       const simStates = items.map(item => {
         const rate = Math.min(20, Math.max(0, parseFloat(item.rate) || 0));
         const monthlyRate = item.rateMode === "annual" ? (rate / 100) / 12 : (rate / 100);
@@ -927,7 +917,6 @@
         statusBanner.textContent = "目標達成まであと " + formatYen(diff) + " 不足しています（期間・積立額・利回りを調整してみてください）";
       }
 
-      // スタイル別内訳テーブルの描画
       if (activeConfigs.length > 0) {
         breakdownSection.style.display = "block";
         breakdownBody.innerHTML = simStates.map(st => {
